@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Computer Shop</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #4a90e2;
+            color: white;
+            padding: 15px 30px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .add-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #4a90e2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #357ab8;
+        }
+
+        /* GRID */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* IMAGE */
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .content {
+            padding: 15px;
+        }
+
+        .title {
+            font-size: 18px;
+            margin: 0;
+            color: #333;
+        }
+
+        .brand {
+            color: #777;
+            margin: 5px 0;
+        }
+
+        .price {
+            color: #4a90e2;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 6px 10px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .edit {
+            background: #f0ad4e;
+            color: white;
+        }
+
+        .delete {
+            background: #d9534f;
+            color: white;
+        }
+
+        .detail {
+            background: #4a90e2;
+            color: white;
+        }
+
+        .edit:hover { background: #e08e0b; }
+        .delete:hover { background: #c9302c; }
+        .detail:hover { background: #357ab8; }
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    🖥 Computer Shop
+</div>
+
+<div class="header">
+    <h1>All Computers</h1>
+    <a class="add-btn" href="{% url 'computer-create' %}">+ Add Computer</a>
+</div>
+
+<div class="container">
+
+    {% for c in computers %}
+    <div class="card">
+
+        <!-- IMAGE (TEMPORARY PLACEHOLDER) -->
+        <img src="https://source.unsplash.com/400x300/?computer,laptop" alt="computer">
+
+        <div class="content">
+
+            <h3 class="title">{{ c.name }}</h3>
+
+            <p class="brand">Brand: {{ c.brand }}</p>
+
+            <p class="price">{{ c.price }} USD</p>
+
+            <a class="btn detail" href="{% url 'computer-detail' c.id %}">
+                View
+            </a>
+
+            <div class="actions">
+                <a class="btn edit" href="{% url 'computer-update' c.id %}">Edit</a>
+                <a class="btn delete" href="{% url 'computer-delete' c.id %}">Delete</a>
+            </div>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

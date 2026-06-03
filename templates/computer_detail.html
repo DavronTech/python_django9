@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Computer Detail</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            width: 400px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #555;
+            margin: 8px 0;
+        }
+
+        .price {
+            font-size: 20px;
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background: #4a90e2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #357ab8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>{{ computer.name }}</h1>
+
+    <p><b>Brand:</b> {{ computer.brand }}</p>
+    <p class="price">{{ computer.price }} USD</p>
+    <p>{{ computer.description }}</p>
+
+    <a class="btn" href="{% url 'computer-list' %}">← Back</a>
+</div>
+
+</body>
+</html>
